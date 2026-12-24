@@ -1,6 +1,6 @@
 [project]
 name = "megh-mallar"
-version = "0.1.0"
+version = "0.4.0"
 description = ""
 authors = [
     {name = "Shvetank Dattatreya",email = "not.shved@gmail.com"}

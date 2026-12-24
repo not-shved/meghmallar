@@ -24,6 +24,14 @@ Megh-Mallar is a command-line weather application built with Python that fetches
 
 
 ## Changelog
+Version 0.4
+- Added new weather output type, oneline
+- Misc. improvements
+
+Version 0.3
+- Refactored code
+- Changes to display of results
+
 Version 0.2
 - Added wind pressure
 - Added city name

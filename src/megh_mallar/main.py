@@ -1,3 +1,6 @@
+from typing import Any
+
+import argparse
 import requests
 import subprocess
 
@@ -36,9 +39,21 @@ def show_weather(city, weather):
     print("Weather: ", weather["weather"][0]["main"])
     print("Temperature: ", weather["main"]["temp"], "°C")
     print("Pressure: ", weather["main"]["pressure"], "hPa")
+    
+
+def show_weather_oneline(city, weather):
+    print(f"{city} | {weather["weather"][0]["main"]} | {weather["main"]["temp"]}°C | {weather["main"]["pressure"]} hPa")
 
 
 def main():
+    parser = argparse.ArgumentParser(description="Print Weather Info in One Line.")
+    parser.add_argument(
+        "-o", "--oneline",
+        action="store_true",
+        help="Use it to enable one line weather disclose"
+    )
+    args = parser.parse_args()
+    
     greet_user()
     
     city = get_city()
@@ -46,7 +61,10 @@ def main():
     weather_data = fetch_weather(city, api_key)
     
     subprocess.run("clear", shell=True)
-    show_weather(city, weather_data)
+    if args.oneline:
+        show_weather_oneline(city, weather_data)
+    else:
+        show_weather(city, weather_data)
 
 
 
