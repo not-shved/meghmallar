@@ -24,9 +24,18 @@ def get_city():
 
 
 def fetch_weather(city, api_key):
-    URL = f"https://api.openweathermap.org/data/2.5/weather?q={city}&appid={api_key}&units=metric"
     
-    response = requests.get(url=URL)
+    URL = "https://api.openweathermap.org/data/2.5/weather"
+    
+    response = requests.get(
+        URL,
+        params={
+            "q": city,
+            "appid": api_key,
+            "units": "metric"
+            },
+        timeout=10
+    )
 
     if response.status_code == 200:
         return response.json()
@@ -42,7 +51,7 @@ def show_weather(city, weather):
     
 
 def show_weather_oneline(city, weather):
-    print(f"{city} | {weather["weather"][0]["main"]} | {weather["main"]["temp"]}°C | {weather["main"]["pressure"]} hPa")
+    print(f"{city.title()} | {weather["weather"][0]["main"]} | {weather["main"]["temp"]}°C | {weather["main"]["pressure"]} hPa")
 
 
 def main():
@@ -52,11 +61,16 @@ def main():
         action="store_true",
         help="Use it to enable one line weather disclose"
     )
+    parser.add_argument(
+        "city",
+        nargs="?",
+        help="Prompted if City is not Given"
+    )
     args = parser.parse_args()
     
     greet_user()
     
-    city = get_city()
+    city = (args.city or get_city()).strip()
     api_key = get_api()
     weather_data = fetch_weather(city, api_key)
     

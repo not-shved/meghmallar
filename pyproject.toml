@@ -1,15 +1,19 @@
 [project]
 name = "megh-mallar"
-version = "0.4.0"
-description = ""
+version = "0.5.0"
+description = "A Simple CLImate Application"
 authors = [
-    {name = "Shvetank Dattatreya",email = "not.shved@gmail.com"}
+    {name = "Shvetank Dattatreya", email = "not.shved@gmail.com"}
 ]
 readme = "README.md"
-requires-python = ">=3.14"
+requires-python = ">=3.10"
 dependencies = [
     "requests (>=2.34.2,<3.0.0)"
 ]
+
+[project.scripts]
+megh-mallar = "megh_mallar.main:main"
+megh = "megh_mallar.main:main"
 
 [tool.poetry]
 packages = [{include = "megh_mallar", from = "src"}]
