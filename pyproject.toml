@@ -1,6 +1,6 @@
 [project]
 name = "megh-mallar"
-version = "0.6.0"
+version = "0.7.0"
 description = "A Simple CLImate Application"
 authors = [
     {name = "Shvetank Dattatreya", email = "not.shved@gmail.com"}

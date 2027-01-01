@@ -1,10 +1,10 @@
+from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 from typing import Any
 
 import argparse
 import os
 import requests
-import subprocess
 import sys
 
 
@@ -81,10 +81,13 @@ def show_weather(city, weather):
     print("Weather: ", weather["weather"][0]["main"])
     print("Temperature: ", weather["main"]["temp"], "°C")
     print("Pressure: ", weather["main"]["pressure"], "hPa")
+    print("Feels like: ", weather["main"]["feels_like"], "°C")
+    print("Humidity: ", weather["main"]["humidity"], "%")
+    print("Wind Speed: ", weather["wind"]["speed"], "m/s")
     
 
 def show_weather_oneline(city, weather):
-    print(f"{city.title()} | {weather["weather"][0]["main"]} | {weather["main"]["temp"]}°C | {weather["main"]["pressure"]} hPa")
+    print(f"{city.title()} | {weather["weather"][0]["main"]} | {weather["main"]["temp"]}°C | {weather["main"]["pressure"]} hPa | {weather["wind"]["speed"]} m/s")
 
 
 def main():
@@ -98,6 +101,11 @@ def main():
         "city",
         nargs="?",
         help="Prompted if City is not Given"
+    )
+    parser.add_argument(
+        "-v", "--version",
+        action="version",
+        version=f"{__version__} is currently installed for megh-mallar",
     )
     args = parser.parse_args()
     
@@ -123,6 +131,10 @@ def main():
         
     return 0
 
+try:
+    __version__ = version("megh-mallar")
+except PackageNotFoundError:
+    __version__ = "unknown"
 
 
 if __name__ == "__main__":

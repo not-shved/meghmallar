@@ -6,9 +6,10 @@ Megh-Mallar is a lightweight Python command-line weather application that fetche
 
 ## Features
 
-- Fetch current weather conditions, temperature (°C), and atmospheric pressure (hPa).
+- Fetch current weather conditions, temperature (°C), feels-like temperature (°C), humidity (%), wind speed (m/s), and atmospheric pressure (hPa).
 - Pass a city name directly as a command-line argument or enter it interactively.
-- Compact `--oneline` (`-o`) output mode for quick glances.
+- Compact `--oneline` (`-o`) output mode including wind speed.
+- Check the installed package version with `-v` / `--version`.
 - Supports `OPENWEATHER_API_KEY` environment variable with `keys/openweather.txt` fallback.
 - Clear error messages for missing API keys, empty city names, network failures, and HTTP errors (401/404).
 - TTY-aware terminal clearing (skipped in `--oneline` mode and when piped/redirected).
@@ -44,6 +45,9 @@ echo "YOUR_OPENWEATHER_API_KEY" > keys/openweather.txt
 You can run the application using either `megh-mallar` or `megh`:
 
 ```bash
+# Check version
+megh --version
+
 # Interactive mode (prompts for a city name)
 megh-mallar
 
@@ -64,12 +68,15 @@ Weather for Kolkata
 Weather:  Clouds
 Temperature:  28.5 °C
 Pressure:  1010 hPa
+Feels like:  31.2 °C
+Humidity:  74 %
+Wind Speed:  3.1 m/s
 ```
 
 One-line mode (`-o` / `--oneline`):
 
 ```text
-Kolkata | Clouds | 28.5°C | 1010 hPa
+Kolkata | Clouds | 28.5°C | 1010 hPa | 3.1 m/s
 ```
 
 ## Tech Stack
@@ -79,30 +86,13 @@ Kolkata | Clouds | 28.5°C | 1010 hPa
 
 ## Changelog
 
-### Version 0.6.0
-- Added `OPENWEATHER_API_KEY` environment variable support (with `keys/openweather.txt` fallback).
-- Added error handling for network failures, HTTP errors (`401`, `404`, and others), empty city names, and missing API keys.
-- Added early-exit guards in `main()` returning exit codes `0`, `1`, or `2`.
-- Replaced `subprocess.run("clear", shell=True)` with a TTY-aware ANSI screen clear that skips clearing in `--oneline` mode and non-TTY pipes.
+### Version 0.7.0
+- Added `-v` / `--version` CLI flag using `importlib.metadata` (with `"unknown"` fallback).
+- Added feels-like temperature, humidity, and wind speed to standard weather output.
+- Added wind speed to `--oneline` output.
+- Created `CHANGELOG.md` and moved historical release notes out of `README.md`.
 
-### Version 0.5.0
-- Added optional positional `city` argument (falls back to interactive prompt if omitted).
-- Added CLI script entrypoints: `megh-mallar` and `megh`.
-- Lowered Python requirement to `>=3.10` and prepared package for PyPI.
-- Switched OpenWeather requests to parameterized queries with a 10-second timeout.
-- Capitalized city name in `--oneline` output.
-
-### Version 0.4
-- Added new weather output type, oneline.
-- Misc. improvements.
-
-### Version 0.3
-- Refactored code.
-- Changes to display of results.
-
-### Version 0.2
-- Added wind pressure.
-- Added city name.
+For past releases, see [CHANGELOG.md](CHANGELOG.md).
 
 ---
 
